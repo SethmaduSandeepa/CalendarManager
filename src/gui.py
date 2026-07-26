@@ -2427,9 +2427,28 @@ class CalendarGUI:
                                 padx=10, pady=14)
             day_label.pack(side=tk.LEFT, expand=True, fill=tk.X)
         
-        # Calendar grid
-        self.cal_frame = tk.Frame(calendar_bg, bg=ModernStyle.CARD_BG)
-        self.cal_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=(6, 12))
+        # Calendar grid with scrollbar
+        calendar_scroll_frame = tk.Frame(calendar_bg, bg=ModernStyle.CARD_BG)
+        calendar_scroll_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=(6, 12))
+        
+        # Create canvas and scrollbar for calendar grid
+        calendar_canvas = tk.Canvas(calendar_scroll_frame, bg=ModernStyle.CARD_BG, 
+                                   highlightthickness=0, relief=tk.FLAT)
+        calendar_scrollbar = ttk.Scrollbar(calendar_scroll_frame, orient="vertical", 
+                                          command=calendar_canvas.yview)
+        
+        self.cal_frame = tk.Frame(calendar_canvas, bg=ModernStyle.CARD_BG)
+        self.cal_frame.bind("<Configure>", 
+                           lambda e: calendar_canvas.configure(scrollregion=calendar_canvas.bbox("all")))
+        
+        calendar_canvas.create_window((0, 0), window=self.cal_frame, anchor="nw")
+        calendar_canvas.configure(yscrollcommand=calendar_scrollbar.set)
+        
+        calendar_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        calendar_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        
+        # Enable mousewheel scrolling
+        self.enable_mousewheel(calendar_canvas)
         
         self.date_buttons = {}
         
