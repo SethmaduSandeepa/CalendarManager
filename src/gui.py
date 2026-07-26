@@ -2447,9 +2447,6 @@ class CalendarGUI:
         calendar_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         calendar_scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         
-        # Enable mousewheel scrolling
-        self.enable_mousewheel(calendar_canvas)
-        
         self.date_buttons = {}
         
         # Status bar at bottom
